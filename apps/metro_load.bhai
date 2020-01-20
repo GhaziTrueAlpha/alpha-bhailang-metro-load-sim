@@ -1,0 +1,24 @@
+hi bhai
+// Metro coach load simulator: first three stations.
+bhai ye hai station = 0;
+bhai ye hai onboard = 8;
+bhai ye hai capacity = 55;
+bhai ye hai arrivals = 0;
+bhai ye hai exits = 0;
+
+jab tak bhai (station < 3) {
+  station += 1;
+  agar bhai (station == 1) {
+    exits = 2;
+    arrivals = 12;
+  } nahi to bhai (station == 2) {
+    exits = 3;
+    arrivals = 18;
+  } warna bhai {
+    exits = 5;
+    arrivals = 14;
+  }
+  onboard = onboard - exits + arrivals;
+  bol bhai "Station", station, ": onboard", onboard;
+}
+bye bhai
