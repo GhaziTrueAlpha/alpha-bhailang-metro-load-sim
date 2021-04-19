@@ -3,3 +3,6 @@
 ## v0.2.0 — 2020-01-29
 - clarify Document corridor ridership assumptions and capacity rules implementation notes in DEVLOG
 
+## v0.4.0 — 2021-04-19
+- review Expand simulator to eight stations with peak tracking and relief advice implementation notes in DEVLOG
+
