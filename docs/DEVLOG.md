@@ -6,3 +6,6 @@
 ## v0.4.0 — 2021-04-19
 - review Expand simulator to eight stations with peak tracking and relief advice implementation notes in DEVLOG
 
+## v0.5.0 — 2021-05-02
+- summarize Expand simulator to eight stations with peak tracking and relief advice implementation notes in...
+
