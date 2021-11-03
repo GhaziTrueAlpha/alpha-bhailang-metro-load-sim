@@ -1,12 +1,13 @@
 hi bhai
-// Metro coach load simulator: first three stations.
+// Metro coach load simulator: 8 stations, 55-seat coach, raw load projection.
 bhai ye hai station = 0;
 bhai ye hai onboard = 8;
 bhai ye hai capacity = 55;
+bhai ye hai peak = 0;
 bhai ye hai arrivals = 0;
 bhai ye hai exits = 0;
 
-jab tak bhai (station < 3) {
+jab tak bhai (station < 8) {
   station += 1;
   agar bhai (station == 1) {
     exits = 2;
@@ -14,11 +15,37 @@ jab tak bhai (station < 3) {
   } nahi to bhai (station == 2) {
     exits = 3;
     arrivals = 18;
-  } warna bhai {
+  } nahi to bhai (station == 3) {
     exits = 5;
     arrivals = 14;
+  } nahi to bhai (station == 4) {
+    exits = 4;
+    arrivals = 22;
+  } nahi to bhai (station == 5) {
+    exits = 10;
+    arrivals = 15;
+  } nahi to bhai (station == 6) {
+    exits = 6;
+    arrivals = 9;
+  } nahi to bhai (station == 7) {
+    exits = 7;
+    arrivals = 11;
+  } warna bhai {
+    exits = 30;
+    arrivals = 6;
   }
+
   onboard = onboard - exits + arrivals;
+  agar bhai (onboard > peak) {
+    peak = onboard;
+  }
   bol bhai "Station", station, ": onboard", onboard;
+}
+
+bol bhai "Peak load:", peak, "of", capacity;
+agar bhai (peak > capacity) {
+  bol bhai "Action: add a relief coach before station 4.";
+} warna bhai {
+  bol bhai "Action: current headway is healthy.";
 }
 bye bhai
