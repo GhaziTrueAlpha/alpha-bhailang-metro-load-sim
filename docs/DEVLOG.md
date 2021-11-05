@@ -9,3 +9,6 @@
 ## v0.5.0 — 2021-05-02
 - summarize Expand simulator to eight stations with peak tracking and relief advice implementation notes in...
 
+## v0.7.0 — 2021-11-05
+- tighten Clamp coach load at capacity and track denied boardings implementation notes in DEVLOG
+
