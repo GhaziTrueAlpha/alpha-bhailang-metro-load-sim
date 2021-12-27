@@ -12,3 +12,6 @@
 ## v0.7.0 — 2021-11-05
 - tighten Clamp coach load at capacity and track denied boardings implementation notes in DEVLOG
 
+## v0.9.0 — 2021-12-27
+- document Add structural BhaiLang linter with self-test fixtures implementation notes in DEVLOG
+
