@@ -15,3 +15,6 @@
 ## v0.9.0 — 2021-12-27
 - document Add structural BhaiLang linter with self-test fixtures implementation notes in DEVLOG
 
+## v0.11.0 — 2022-05-20
+- capture Record expected station trace snapshot for the capacity-clamped simulator implementation notes in...
+
