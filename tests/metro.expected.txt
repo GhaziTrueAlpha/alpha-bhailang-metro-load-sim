@@ -1,0 +1,11 @@
+Station 1: onboard 18, denied 0
+Station 2: onboard 33, denied 0
+Station 3: onboard 42, denied 0
+Station 4: onboard 55, denied 5
+Station 5: onboard 55, denied 5
+Station 6: onboard 55, denied 3
+Station 7: onboard 55, denied 4
+Station 8: onboard 31, denied 0
+Peak load: 55 of 55
+Total denied: 17
+Action: current headway is healthy.
