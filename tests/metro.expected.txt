@@ -1,11 +1,11 @@
-Station 1: onboard 18, denied 0
-Station 2: onboard 33, denied 0
-Station 3: onboard 42, denied 0
-Station 4: onboard 55, denied 5
-Station 5: onboard 55, denied 5
-Station 6: onboard 55, denied 3
-Station 7: onboard 55, denied 4
-Station 8: onboard 31, denied 0
+Station 1: onboard 18, left behind 0
+Station 2: onboard 33, left behind 0
+Station 3: onboard 42, left behind 0
+Station 4: FULL, onboard 55, left behind 5
+Station 5: FULL, onboard 55, left behind 10
+Station 6: FULL, onboard 55, left behind 13
+Station 7: FULL, onboard 55, left behind 17
+Station 8: onboard 48, left behind 0
 Peak load: 55 of 55
-Total denied: 17
-Action: current headway is healthy.
+Unmet boardings: 45
+Action: add a relief coach before station 4.
