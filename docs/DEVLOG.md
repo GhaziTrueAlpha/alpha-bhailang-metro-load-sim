@@ -18,3 +18,6 @@
 ## v0.11.0 — 2022-05-20
 - capture Record expected station trace snapshot for the capacity-clamped simulator implementation notes in...
 
+## v0.15.0 — 2024-12-07
+- expand Track consecutive full stations and tiered relief recommendations implementation notes in DEVLOG
+

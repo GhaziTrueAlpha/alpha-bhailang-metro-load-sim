@@ -4,15 +4,15 @@
 
 **Stack:** BhaiLang
 
-**Status:** v0.11.0 development checkpoint (2022-05-20)
+**Status:** v0.15.0 development checkpoint (2024-12-07)
 
 ## Recent checkpoints
-- v0.6.0 (2021-11-03): Expand simulator to eight stations with peak tracking and relief advice
-- v0.7.0 (2021-11-05): tighten Clamp coach load at capacity and track denied boardings implementation notes in DEVLOG
-- v0.8.0 (2021-12-18): Clamp coach load at capacity and track denied boardings
-- v0.9.0 (2021-12-27): document Add structural BhaiLang linter with self-test fixtures implementation notes in DEVLOG
 - v0.10.0 (2022-05-13): Add structural BhaiLang linter with self-test fixtures
 - v0.11.0 (2022-05-20): capture Record expected station trace snapshot for the capacity-clamped simulator implementation notes in...
+- v0.12.0 (2022-06-09): Record expected station trace snapshot for the capacity-clamped simulator
+- v0.13.0 (2023-12-15): Compare live bhailang CLI output against normalized snapshot
+- v0.14.0 (2024-12-03): Replace denied counters with carry-over waiting queue and unmet totals
+- v0.15.0 (2024-12-07): expand Track consecutive full stations and tiered relief recommendations implementation notes in DEVLOG
 
 ## Next milestone
-- v0.12.0: Record expected station trace snapshot for the capacity-clamped simulator
+- v0.17.0: Track consecutive full stations and tiered relief recommendations
