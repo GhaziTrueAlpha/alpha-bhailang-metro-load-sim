@@ -21,3 +21,6 @@
 ## v0.15.0 — 2024-12-07
 - expand Track consecutive full stations and tiered relief recommendations implementation notes in DEVLOG
 
+## v0.16.0 — 2024-12-17
+- refine Track consecutive full stations and tiered relief recommendations implementation notes in DEVLOG
+
