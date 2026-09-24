@@ -6,6 +6,8 @@ bhai ye hai waiting = 0;
 bhai ye hai capacity = 55;
 bhai ye hai peak = 0;
 bhai ye hai unmet_total = 0;
+bhai ye hai full_streak = 0;
+bhai ye hai max_full_streak = 0;
 bhai ye hai arrivals = 0;
 bhai ye hai exits = 0;
 bhai ye hai room = 0;
@@ -57,9 +59,15 @@ jab tak bhai (station < 8) {
   unmet_total += waiting;
 
   agar bhai (waiting > 0) {
+    full_streak += 1;
     bol bhai "Station", station, ": FULL, onboard", onboard, ", left behind", waiting;
   } warna bhai {
+    full_streak = 0;
     bol bhai "Station", station, ": onboard", onboard, ", left behind 0";
+  }
+
+  agar bhai (full_streak > max_full_streak) {
+    max_full_streak = full_streak;
   }
   agar bhai (onboard > peak) {
     peak = onboard;
@@ -68,8 +76,11 @@ jab tak bhai (station < 8) {
 
 bol bhai "Peak load:", peak, "of", capacity;
 bol bhai "Unmet boardings:", unmet_total;
-agar bhai (unmet_total > 20) {
+bol bhai "Longest full streak:", max_full_streak, "stations";
+agar bhai (max_full_streak >= 3) {
   bol bhai "Action: add a relief coach before station 4.";
+} nahi to bhai (unmet_total > 20) {
+  bol bhai "Action: shorten headway on this run.";
 } warna bhai {
   bol bhai "Action: current headway is healthy.";
 }

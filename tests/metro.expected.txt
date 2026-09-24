@@ -8,4 +8,5 @@ Station 7: FULL, onboard 55, left behind 17
 Station 8: onboard 48, left behind 0
 Peak load: 55 of 55
 Unmet boardings: 45
+Longest full streak: 4 stations
 Action: add a relief coach before station 4.
