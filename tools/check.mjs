@@ -4,11 +4,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lint, runLintSelfTests } from './lint.mjs';
 import { runBhailang } from './snapshot.mjs';
+import { checkTrace } from './trace.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROGRAM = path.join(ROOT, 'apps', 'metro_load.bhai');
 const SNAPSHOT = path.join(ROOT, 'tests', 'metro.expected.txt');
 let failures = 0;
+
+function report(label, errors) {
+  if (errors.length === 0) { console.log('ok ' + label); return; }
+  for (const error of errors) console.error('FAIL ' + label + ': ' + error);
+  failures += errors.length;
+}
 
 try {
   const count = runLintSelfTests();
@@ -19,21 +26,17 @@ try {
 }
 
 const source = readFileSync(PROGRAM, 'utf8');
-const errors = lint(source);
-if (errors.length === 0) {
-  console.log('ok BhaiLang structure');
-} else {
-  for (const error of errors) console.error('FAIL structure: ' + error);
-  failures += errors.length;
-}
+report('BhaiLang structure', lint(source));
 
 if (!existsSync(SNAPSHOT)) {
   console.error('FAIL missing snapshot ' + SNAPSHOT);
   failures += 1;
 } else {
   const expectedText = readFileSync(SNAPSHOT, 'utf8');
+  report('snapshot trace invariants', checkTrace(expectedText));
   const result = runBhailang(PROGRAM, expectedText);
   failures += result.failures;
+  if (result.actualText !== null) report('interpreter trace invariants', checkTrace(result.actualText));
 }
 
 if (failures > 0) {
