@@ -66,3 +66,23 @@ export function checkTrace(rawText) {
   }
   return errors;
 }
+
+export function runTraceMutationSelfTests(snapshotText) {
+  const original = canonicalLines(snapshotText);
+  const mutations = [
+    { name: 'over-capacity load', edit: (lines) => { lines[3] = 'Station 4: FULL, onboard 56, left behind 5'; } },
+    { name: 'unmet total mismatch', edit: (lines) => { const i = lines.findIndex((l) => l.startsWith('Unmet boardings:')); lines[i] = 'Unmet boardings: 44'; } },
+    { name: 'peak mismatch', edit: (lines) => { const i = lines.findIndex((l) => l.startsWith('Peak load:')); lines[i] = 'Peak load: 54 of 55'; } },
+    { name: 'streak mismatch', edit: (lines) => { const i = lines.findIndex((l) => l.startsWith('Longest full streak:')); lines[i] = 'Longest full streak: 3 stations'; } },
+    { name: 'action mismatch', edit: (lines) => { const i = lines.findIndex((l) => l.startsWith('Action:')); lines[i] = 'Action: current headway is healthy.'; } },
+    { name: 'missing station line', edit: (lines) => { lines.splice(7, 1); } }
+  ];
+  for (const mutation of mutations) {
+    const copy = original.slice();
+    mutation.edit(copy);
+    if (checkTrace(copy.join('\n')).length === 0) {
+      throw new Error('trace self-test missed mutation: ' + mutation.name);
+    }
+  }
+  return mutations.length;
+}

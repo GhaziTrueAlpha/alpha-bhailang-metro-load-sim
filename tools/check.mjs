@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lint, runLintSelfTests } from './lint.mjs';
 import { runBhailang } from './snapshot.mjs';
-import { checkTrace } from './trace.mjs';
+import { checkTrace, runTraceMutationSelfTests } from './trace.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROGRAM = path.join(ROOT, 'apps', 'metro_load.bhai');
@@ -34,6 +34,13 @@ if (!existsSync(SNAPSHOT)) {
 } else {
   const expectedText = readFileSync(SNAPSHOT, 'utf8');
   report('snapshot trace invariants', checkTrace(expectedText));
+  try {
+    const count = runTraceMutationSelfTests(expectedText);
+    console.log('ok trace mutation self-tests (' + count + ' cases)');
+  } catch (error) {
+    console.error('FAIL ' + error.message);
+    failures += 1;
+  }
   const result = runBhailang(PROGRAM, expectedText);
   failures += result.failures;
   if (result.actualText !== null) report('interpreter trace invariants', checkTrace(result.actualText));
