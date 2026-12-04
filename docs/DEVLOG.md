@@ -24,3 +24,6 @@
 ## v0.16.0 — 2024-12-17
 - refine Track consecutive full stations and tiered relief recommendations implementation notes in DEVLOG
 
+## v0.20.0 — 2026-12-04
+- refine Add terminal handoff clearing guard and matching trace assertions implementation notes in DEVLOG
+
