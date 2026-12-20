@@ -9,6 +9,7 @@ export function checkTrace(rawText) {
   let unmet = null;
   let reportedStreak = null;
   let action = null;
+  let handoff = null;
 
   for (const line of lines) {
     let m = line.match(/^Station\s+(\d+):\s+(?:(FULL),\s*)?onboard\s+(\d+),\s*left behind\s+(\d+)$/i);
@@ -24,6 +25,8 @@ export function checkTrace(rawText) {
     if (m) { reportedStreak = Number(m[1]); continue; }
     m = line.match(/^Action:\s*(.+)$/i);
     if (m) { action = m[1].trim(); continue; }
+    m = line.match(/^Handoff:\s*(.+)$/i);
+    if (m) { handoff = m[1].trim(); continue; }
   }
 
   if (stations.length !== 8) errors.push('expected 8 station lines, found ' + stations.length);
@@ -31,6 +34,7 @@ export function checkTrace(rawText) {
   if (unmet === null) errors.push('missing unmet boardings line');
   if (reportedStreak === null) errors.push('missing longest full streak line');
   if (action === null) errors.push('missing action line');
+  if (handoff === null) errors.push('missing terminal handoff line');
 
   if (stations.length > 0) {
     for (let i = 0; i < stations.length; i += 1) {
@@ -64,6 +68,9 @@ export function checkTrace(rawText) {
     }
     if (stations[stations.length - 1].left !== 0) errors.push('passenger queue is not cleared at the terminal');
   }
+  if (handoff !== null && handoff !== 'queue cleared at terminal.') {
+    errors.push('handoff should confirm the queue cleared at the terminal');
+  }
   return errors;
 }
 
@@ -75,7 +82,9 @@ export function runTraceMutationSelfTests(snapshotText) {
     { name: 'peak mismatch', edit: (lines) => { const i = lines.findIndex((l) => l.startsWith('Peak load:')); lines[i] = 'Peak load: 54 of 55'; } },
     { name: 'streak mismatch', edit: (lines) => { const i = lines.findIndex((l) => l.startsWith('Longest full streak:')); lines[i] = 'Longest full streak: 3 stations'; } },
     { name: 'action mismatch', edit: (lines) => { const i = lines.findIndex((l) => l.startsWith('Action:')); lines[i] = 'Action: current headway is healthy.'; } },
-    { name: 'missing station line', edit: (lines) => { lines.splice(7, 1); } }
+    { name: 'missing station line', edit: (lines) => { lines.splice(7, 1); } },
+    { name: 'missing handoff', edit: (lines) => { const i = lines.findIndex((l) => l.startsWith('Handoff:')); if (i >= 0) lines.splice(i, 1); } },
+    { name: 'wrong handoff', edit: (lines) => { const i = lines.findIndex((l) => l.startsWith('Handoff:')); if (i >= 0) lines[i] = 'Handoff: stranded queue needs station staff.'; } }
   ];
   for (const mutation of mutations) {
     const copy = original.slice();

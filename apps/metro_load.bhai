@@ -84,4 +84,10 @@ agar bhai (max_full_streak >= 3) {
 } warna bhai {
   bol bhai "Action: current headway is healthy.";
 }
+
+agar bhai (waiting == 0) {
+  bol bhai "Handoff: queue cleared at terminal.";
+} warna bhai {
+  bol bhai "Handoff: stranded queue needs station staff.";
+}
 bye bhai

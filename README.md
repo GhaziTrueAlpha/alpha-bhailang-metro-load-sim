@@ -1,18 +1,38 @@
 # BhaiLang Metro Coach Load Sim
 
-> Transit planners need a quick way to see where a single metro coach overfills and strands riders. This authentic BhaiLang simulation carries a waiting queue across eight stations, reports passenger-station turnaways, and recommends a relief coach when full-coach streaks get unsafe.
+Transit planners need a quick way to see where a single metro coach overfills and strands riders. This authentic BhaiLang simulation carries a waiting queue across eight stations, reports passenger-station turnaways, and recommends a relief coach when full-coach streaks get unsafe.
 
-**Stack:** BhaiLang
+**Stack:** BhaiLang  
+**Edition:** Public  
+**Maintainer:** Alpha Insiders
 
-**Status:** v0.20.0 development checkpoint (2026-12-04)
+## Features
+- Authentic BhaiLang only: hi bhai, bhai ye hai, bol bhai, agar/nahi to/warna bhai, jab tak bhai
+- Carry-over waiting queue with alight-first and capacity clamping rules
+- Peak load, unmet boardings, full-coach streak and relief recommendation
+- Node checker with structural lint, interpreter snapshot compare, trace invariants and mutation tests
 
-## Recent checkpoints
-- v0.15.0 (2024-12-07): expand Track consecutive full stations and tiered relief recommendations implementation notes in DEVLOG
-- v0.16.0 (2024-12-17): refine Track consecutive full stations and tiered relief recommendations implementation notes in DEVLOG
-- v0.17.0 (2026-09-24): Track consecutive full stations and tiered relief recommendations
-- v0.18.0 (2026-10-11): Add trace invariant checker for capacity, peak, queue totals and streak consistency
-- v0.19.0 (2026-11-24): Add corrupted-trace mutation self-tests to prove invariant checker catches regressions
-- v0.20.0 (2026-12-04): refine Add terminal handoff clearing guard and matching trace assertions implementation notes in DEVLOG
+## Quick start
+```bash
+Install the interpreter with npm i -g bhailang, then run bhailang apps/metro_load.bhai. Run node tools/check.mjs to lint the source, validate the snapshot and trace invariants, and compare live output when the bhailang CLI is available (or set BHAILANG_BIN).
+```
 
-## Next milestone
-- v1.0.0: Add terminal handoff clearing guard and matching trace assertions
+## Project layout
+- `CHANGELOG.md`
+- `LICENSE`
+- `README.md`
+- `VERSION`
+- `apps/metro_load.bhai`
+- `docs/DEVLOG.md`
+- `docs/station-plan.md`
+- `tests/metro.expected.txt`
+- `tools/check.mjs`
+- `tools/lint.mjs`
+- `tools/snapshot.mjs`
+- `tools/trace.mjs`
+
+## Versioning
+This repository follows a versioned commit timeline: each commit in the history records a concrete milestone, starting from 0.1.0 up to v1.0.0. See `CHANGELOG.md` for the full release timeline.
+
+## License
+MIT © 2026 Alpha Insiders

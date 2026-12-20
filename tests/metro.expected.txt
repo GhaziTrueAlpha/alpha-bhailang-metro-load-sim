@@ -10,3 +10,4 @@ Peak load: 55 of 55
 Unmet boardings: 45
 Longest full streak: 4 stations
 Action: add a relief coach before station 4.
+Handoff: queue cleared at terminal.
